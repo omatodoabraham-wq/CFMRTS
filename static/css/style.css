@@ -1,0 +1,141 @@
+
+/* GENERAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #222;
+    min-height: 100vh;
+}
+
+/* MAIN CONTAINER */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+/* HEADER */
+.main-header {
+    text-align: center;
+    padding: 30px 15px;
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 40px;
+}
+
+.main-header h1 {
+    color: #163b65;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.main-header p {
+    color: #666;
+    font-size: 16px;
+}
+
+/* LOGIN AND REGISTER CONTAINER */
+.auth-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* LOGIN AND REGISTER BOX */
+.auth-box {
+    flex: 1;
+    padding: 20px;
+}
+
+/* SECTION HEADINGS */
+.auth-box h2 {
+    background-color: #163b65;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-bottom: 30px;
+    border-radius: 6px;
+}
+
+/* FORM GROUP */
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* INPUT FIELDS */
+.form-group input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+    outline: none;
+}
+
+/* INPUT FOCUS */
+.form-group input:focus {
+    border-color: #087ff5;
+}
+
+/* BUTTON */
+.btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #087ff5;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* BUTTON HOVER */
+.btn:hover {
+    background-color: #075fc0;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+    color: #666;
+    font-size: 14px;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 768px) {
+
+    .container {
+        width: 95%;
+    }
+
+    .auth-container {
+        flex-direction: column;
+        padding: 20px;
+        gap: 10px;
+    }
+
+    .auth-box {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .main-header h1 {
+        font-size: 23px;
+    }
+}

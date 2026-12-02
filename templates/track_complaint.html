@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Complaint | CFMRTS</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/track_complaint.css') }}">
+</head>
+<body>
+
+    <header class="dashboard-header">
+        <h1>CFMRTS</h1>
+        <p>Track Your Complaint</p>
+        <a href="{{ url_for('reporter_dashboard') }}">Back to Dashboard</a>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="welcome-section">
+            <h2>Track Maintenance Complaint</h2>
+            <p>Enter your complaint reference number to check its current status.</p>
+        </section>
+
+        <section class="complaint-form">
+            <form method="POST" action="{{ url_for('track_complaint') }}">
+
+                <label for="reference_number">Complaint Reference Number</label>
+
+                <input
+                    type="text"
+                    id="reference_number"
+                    name="reference_number"
+                    placeholder="Example: CFMRTS-A1B2C3D4"
+                    required
+                >
+
+                <button type="submit">Track Complaint</button>
+
+            </form>
+        </section>
+{% if error %}
+<div class="welcome-section">
+    <p style="color: red; font-weight: bold;">
+        {{ error }}
+    </p>
+</div>
+{% endif %}
+        {% if complaint %}
+        <section class="welcome-section">
+            <h2>Complaint Details</h2>
+
+            <p><strong>Reference:</strong> {{ complaint.reference_number }}</p>
+            <p><strong>Title:</strong> {{ complaint.title }}</p>
+            <p><strong>Category:</strong> {{ complaint.category }}</p>
+            <p><strong>Location:</strong> {{ complaint.location }}</p>
+            <p><strong>Priority:</strong> {{ complaint.priority }}</p>
+            <p><strong>Status:</strong> {{ complaint.status }}</p>
+            <p><strong>Date Submitted:</strong> {{ complaint.created_at }}</p>
+        </section>
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

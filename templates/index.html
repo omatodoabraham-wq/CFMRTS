@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CFMRTS - Campus Maintenance Portal</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Website Heading -->
+        <header class="main-header">
+            <h1>CFMRTS</h1>
+            <p>Campus Facilities Maintenance Portal</p>
+        </header>
+
+        {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <div class="flash-message">
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+            <!-- Login Section -->
+            <section class="auth-box">
+
+                <h2>Sign In</h2>
+
+                <form action="{{ url_for('login') }}" method="POST" id="loginForm">
+
+                    <div class="form-group">
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Email Address"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <input
+                            type="password"
+                            name="password"
+                            placeholder="Password"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn">
+                        Login
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- Registration Section -->
+            <section class="auth-box">
+
+                <h2>Register</h2>
+
+               <form action="{{ url_for('register') }}" method="POST" id="registerForm">
+
+                    <div class="form-group">
+                        <input
+                            type="text"
+                            name="fullname"
+                            placeholder="Full Name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Email Address"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <input
+                            type="password"
+                            name="password"
+                            placeholder="Password"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <input
+                            type="password"
+                            name="confirm_password"
+                            placeholder="Confirm Password"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn">
+                        Create Account
+                    </button>
+
+                </form>
+
+            </section>
+
+        </main>
+
+        <footer>
+            <p>Campus Facilities Maintenance Reporting and Tracking System</p>
+            <p>&copy; 2026 CFMRTS. All Rights Reserved.</p>
+        </footer>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    </div>
+
+</body>
+</html>

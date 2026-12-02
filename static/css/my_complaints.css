@@ -1,0 +1,94 @@
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #333;
+}
+
+.dashboard-header {
+    background: #163b65;
+    color: white;
+    padding: 25px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.dashboard-header h1 {
+    font-size: 28px;
+}
+
+.dashboard-header a {
+    color: white;
+    text-decoration: none;
+    background: #087ff5;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+
+.dashboard-container {
+    width: 94%;
+    max-width: 1300px;
+    margin: 40px auto;
+}
+
+.welcome-section,
+.complaints-section {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.welcome-section h2 {
+    color: #163b65;
+}
+
+.complaints-section {
+    overflow-x: auto;
+}
+
+.complaints-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.complaints-table th {
+    background: #163b65;
+    color: white;
+    padding: 15px;
+    text-align: left;
+}
+
+.complaints-table td {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.complaints-table tr:hover {
+    background: #f1f5fa;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+}
+
+@media (max-width: 600px) {
+    .dashboard-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .welcome-section,
+    .complaints-section {
+        padding: 18px;
+    }
+}

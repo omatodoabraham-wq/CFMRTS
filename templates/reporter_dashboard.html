@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporter Dashboard | CFMRTS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/reporter_dashboard.css') }}">
+</head>
+<body>
+
+    <header class="dashboard-header">
+        <h1>CFMRTS</h1>
+        <p>Campus Facilities Maintenance Portal</p>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="welcome-section">
+            <h2>Welcome, {{ session.get('full_name') }}!</h2>
+            <p>Report campus facility problems and track your complaints.</p>
+        </section>
+
+        <section class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <h3>My Complaints</h3>
+                <p>View all complaints you have submitted.</p>
+                <a href="{{ url_for('my_complaints') }}">View Complaints</a>
+            </div>
+
+           <div class="dashboard-card">
+    <h3>Report a Problem</h3>
+    <p>Submit a new campus maintenance complaint.</p>
+    <a href="{{ url_for('report_complaint') }}">Submit Complaint</a>
+</div>
+            </div>
+
+           <div class="dashboard-card">
+    <h3>Track Complaint</h3>
+    <p>Check the progress of your reported problems.</p>
+    <a href="{{ url_for('track_complaint') }}">Track Status</a>
+</div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Campus Facilities Maintenance Reporting and Tracking System</p>
+        <p>&copy; 2026 CFMRTS. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

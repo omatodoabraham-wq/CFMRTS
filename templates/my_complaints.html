@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Complaints | CFMRTS</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/my_complaints.css') }}">
+</head>
+<body>
+
+    <header class="dashboard-header">
+        <h1>CFMRTS</h1>
+        <p>My Complaints</p>
+        <a href="{{ url_for('reporter_dashboard') }}">Back to Dashboard</a>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="welcome-section">
+            <h2>My Submitted Complaints</h2>
+            <p>View and monitor the maintenance complaints you have submitted.</p>
+        </section>
+
+        <section class="complaints-section">
+
+            <table class="complaints-table">
+                <thead>
+                    <tr>
+                        <th>Reference Number</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Location</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Date Submitted</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for complaint in complaints %}
+                    <tr>
+                        <td>{{ complaint.reference_number }}</td>
+                        <td>{{ complaint.title }}</td>
+                        <td>{{ complaint.category }}</td>
+                        <td>{{ complaint.location }}</td>
+                        <td>{{ complaint.priority }}</td>
+                        <td>{{ complaint.status }}</td>
+                        <td>{{ complaint.created_at }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7">You have not submitted any complaints yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Campus Facilities Maintenance Reporting and Tracking System</p>
+        <p>&copy; 2026 CFMRTS. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #333;
+}
+
+.dashboard-header {
+    background: #163b65;
+    color: white;
+    padding: 25px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.dashboard-header a {
+    color: white;
+    text-decoration: none;
+    background: #087ff5;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+
+.dashboard-container {
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+.welcome-section,
+.complaint-form {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.welcome-section h2 {
+    color: #163b65;
+}
+
+.complaint-form label {
+    display: block;
+    margin: 18px 0 8px;
+    font-weight: bold;
+}
+
+.complaint-form input,
+.complaint-form select,
+.complaint-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+.complaint-form textarea {
+    resize: vertical;
+}
+
+.complaint-form button {
+    margin-top: 25px;
+    padding: 13px 25px;
+    background: #087ff5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.complaint-form button:hover,
+.dashboard-header a:hover {
+    background: #075fc0;
+}
+
+@media (max-width: 600px) {
+    .dashboard-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .complaint-form,
+    .welcome-section {
+        padding: 20px;
+    }
+}

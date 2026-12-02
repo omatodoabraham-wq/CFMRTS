@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report a Problem | CFMRTS</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/report_complaint.css') }}">
+</head>
+<body>
+
+    <header class="dashboard-header">
+        <h1>CFMRTS</h1>
+        <p>Report a Campus Facility Problem</p>
+        <a href="{{ url_for('reporter_dashboard') }}">Back to Dashboard</a>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="welcome-section">
+            <h2>Submit a Maintenance Complaint</h2>
+            <p>Please provide accurate details about the problem.</p>
+        </section>
+
+        <form method="POST" action="#" class="complaint-form">
+
+            <label for="title">Complaint Title</label>
+            <input type="text" id="title" name="title"
+                   placeholder="Enter complaint title" required>
+
+            <label for="category">Complaint Category</label>
+            <select id="category" name="category_id" required>
+                <option value="">Select a category</option>
+                <option value="1">Electrical</option>
+                <option value="2">Plumbing</option>
+                <option value="3">Furniture</option>
+                <option value="4">Building</option>
+                <option value="5">Cleaning</option>
+                <option value="6">ICT Equipment</option>
+                <option value="7">Other</option>
+            </select>
+
+            <label for="location">Problem Location</label>
+            <input type="text" id="location" name="location"
+                   placeholder="Enter the campus location" required>
+
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority" required>
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+                <option value="Urgent">Urgent</option>
+            </select>
+
+            <label for="description">Problem Description</label>
+            <textarea id="description" name="description"
+                      rows="6" placeholder="Describe the problem..."
+                      required></textarea>
+
+            <button type="submit">Submit Complaint</button>
+
+        </form>
+
+    </main>
+
+</body>
+</html>
+
+
